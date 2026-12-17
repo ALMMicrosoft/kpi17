@@ -10,6 +10,7 @@ class Demo {
         System.out.println("Addition = " + sum);
     }
         // #ai-block
+    // #ai-rework
     // Function 2
     void subtraction() {
         int a = 20;
@@ -19,6 +20,7 @@ class Demo {
         System.out.println("Subtraction = " + sub);
     }
     // #ai-block
+     // #ai-rework
     // Main function
     public static void main(String[] args) {
 
