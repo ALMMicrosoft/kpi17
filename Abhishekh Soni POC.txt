@@ -1,0 +1,128 @@
+provider "azurerm" {
+  features {}
+}
+
+resource "azurerm_resource_group" "example" {
+  name     = "rg-demo"
+  location = "East US"
+}
+=========================================================================
+#azure-pipelines.yml
+# Docker
+# Build a Docker image
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+- master
+
+resources:
+- repo: self
+
+variables:
+  tag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: Docker@2
+      displayName: Build an image
+      inputs:
+        containerRegistry: 'DockerDemo'
+        repository: 'ruturajkharde/demoimage'
+        command: 'build'
+        Dockerfile: '**/Dockerfile'
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'DockerDemo'
+        repository: 'ruturajkharde/demoimage'
+        command: 'push'
+=========================================== azure-pipelines-2.yml========================
+# Docker
+# Build a Docker image
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+- master
+
+resources:
+- repo: self
+
+variables:
+  tag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'DockerDemo'
+        repository: 'ruturajkharde/demoimage'
+        command: 'build'
+        Dockerfile: '**/Dockerfile'
+        tags: '$(Build.BuildId)_YAML'
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'DockerDemo'
+        repository: 'ruturajkharde/demoimage'
+        command: 'push'
+        tags: '$(Build.BuildId)_YAML'
+        
+
+======================================================# azure-pipelines-1.yml =============
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- master
+
+resources:
+- repo: self
+
+variables:
+  tag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      #vmImage: ubuntu-latest
+      name: 'RajkumarPool1'
+      demands:
+      - agent.name -equals LinuxAgent
+    steps:
+      - task: CmdLine@2
+        inputs:
+          script: 'sudo docker build -t localhost:5000/myimg .'
+          workingDirectory: '$(System.DefaultWorkingDirectory)'
+      - task: CmdLine@2
+        inputs:
+          script: 'sudo docker push localhost:5000/myimg'
+          workingDirectory: '$(System.DefaultWorkingDirectory)'
+======================================================================================================================
+<a class="wp-block-ponyo-button button-style__primary button-size__large " id="dkr_dd_hp_windows" href="https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe?utm_source=docker&amp;utm_medium=webreferral&amp;utm_campaign=dd-smartbutton&amp;utm_location=module&amp;_gl=1*1wgxr4k*_gcl_au*MTg5NTUzNTU3My4xNzcwMTE0MzY5*_ga*MTk3Mzc2MzYzOC4xNzcwMTE0MzY5*_ga_XJWPQMJYHQ*czE3NzU0OTU2MzYkbzE5JGcxJHQxNzc1NDk1OTY2JGoyNiRsMCRoMA.." rel="nofollow noopener" target="_blank">
+			
+
+<div class="wp-block-ponyo-icon">
+<!--?xml version="1.0" encoding="UTF-8"?--> <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" clip-rule="evenodd" fill-rule="evenodd" height="40" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 40 40" width="40"><image height="40" width="40" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABAElEQVRYhe2Y7Q2CMBCG3yP9LxvYDWQDcRJHMU6mbqIbuEH90RJJ+RB9C8XknqQ/IOTuOVqS48Q5h8yUAHYAbFhVuFcDELOQhAWwjZKX4XqUlIIVgE2U3Ib1M98INlsRJz8EqQsjMkQsaOG3okne3pIsGPjKJ52HHBhkfDtTKHILfEIFWVSQRQVZVJBFBVkMgFuCOM9Ecf4Pcc6dyBhn+N7xyOt0Y4vj/5oE83XUsvqPRAVZVJBFBVlUkEUFWQr4NumRW2SIeDZj0Z1qNWO3LMTjt3tY155n47lgU8SsSMIZdY13Ee1itkRMSSk4Rt9sesrRWUxwDIv+ae4evhleNy9pBikVSZS17wAAAABJRU5ErkJggg=="></image></svg> 
+</div>
+
+
+		
+		Download for Windows – AMD64
+					</a>
