@@ -1,10 +1,12 @@
 class Demo {
+    //#ai-rework
     //#ai-block
     // Function 1
     void add() {
         int a = 10, b = 20;
         System.out.println("Addition: " + (a + b));
     }
+     //#ai-rework
     //#ai-block
     // Function 2
     void subtract() {
